@@ -3,95 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Name/Value Manager</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .container {
-      max-width: 500px;
-      width: 100%;
-    }
-    input[type="text"] {
-      width: 100%;
-      padding: 8px;
-      margin-bottom: 10px;
-    }
-    button {
-      margin: 5px;
-      padding: 8px 12px;
-    }
-    select {
-      width: 100%;
-      height: 150px;
-      margin-top: 10px;
-    }
-    @media (max-width: 600px) {
-      .container {
-        padding: 10px;
-      }
-      select {
-        height: 120px;
-      }
-    }
-  </style>
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <link rel="stylesheet" href="style.css">
+  <title>Test</title>
+ 
 </head>
 <body>
   <div class="container">
-    <h2>Name/Value Pair</h2>
-    <input type="text" id="pairInput" placeholder="Name=Value" />
-    <button onclick="addPair()">Add</button>
-    <h3>Name/Value Pair List</h3>
-    <select id="pairList" multiple></select>
-    <div>
-      <button onclick="sortList('name')">Sort by Name</button>
-      <button onclick="sortList('value')">Sort by Value</button>
-      <button onclick="deleteSelected()">Delete</button>
+    <h2>Test</h2>
+
+    <label for="pairInput">Name/Value Pair</label>
+    <div class="input-group">
+      <input type="text" id="pairInput" placeholder="Name=Value" />
+      <button onclick="addPair()">Add</button>
+    </div>
+
+    <label for="pairList">Name/Value Pair List</label>
+    <div class="list-group">
+      <select id="pairList" multiple></select>
+      <div class="button-column">
+        <button onclick="sortList('name')">Sort by Name</button>
+        <button onclick="sortList('value')">Sort by Value</button>
+        <button onclick="deleteSelected()">Delete</button>
+      </div>
     </div>
   </div>
 
-  <script>
-    const pairList = document.getElementById("pairList");
-
-    function isValidPair(input) {
-      const regex = /^\s*([a-zA-Z0-9]+)\s*=\s*([a-zA-Z0-9]+)\s*$/;
-      return regex.test(input);
-    }
-
-    function addPair() {
-      const input = document.getElementById("pairInput").value;
-      if (!isValidPair(input)) {
-        alert("Invalid format. Use Name=Value with alphanumeric characters.");
-        return;
-      }
-      const [name, value] = input.split("=").map(s => s.trim());
-      const option = document.createElement("option");
-      option.text = `${name}=${value}`;
-      pairList.add(option);
-      document.getElementById("pairInput").value = "";
-    }
-
-    function sortList(by) {
-      const items = Array.from(pairList.options);
-      items.sort((a, b) => {
-        const [nameA, valueA] = a.text.split("=");
-        const [nameB, valueB] = b.text.split("=");
-        return by === "name"
-          ? nameA.localeCompare(nameB)
-          : valueA.localeCompare(valueB);
-      });
-      pairList.innerHTML = "";
-      items.forEach(item => pairList.add(item));
-    }
-
-    function deleteSelected() {
-      const selected = Array.from(pairList.selectedOptions);
-      selected.forEach(option => option.remove());
-    }
-  </script>
+  <script src="index.js"></script>
 </body>
 </html>
